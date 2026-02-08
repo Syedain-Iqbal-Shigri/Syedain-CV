@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syedain Iqbal Shigri - VFX Professional CV</title>
+    
+    <!-- Fonts: Poppins (Main) and JetBrains Mono (For that technical/design feel) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            /* International Branding Colors */
+            --bg-color: #ffffff;
+            --card-bg: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent-primary: #2563eb; /* Royal Blue - Trust & Tech */
+            --accent-secondary: #06b6d4; /* Cyan - VFX/Creative */
+            --accent-gradient: linear-googleapis(135deg, var(--accent-primary), var(--accent-secondary));
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            padding: 60px 0;
+            opacity: 0; /* Hidden initially for scroll animation */
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- VFX HERO HEADER --- */
+        header {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f8fafc 100%);
+        }
+
+        #vfx-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 3;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .profile-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+            transition: var(--transition);
+        }
+
+        .profile-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            z-index: -1;
+            animation: spin 10s linear infinite;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            background: -webkit-linear-gradient(45deg, #1e293b, var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            min-height: 1.5em; /* Reserve space for typing */
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--accent-primary);
+            animation: blink 1s infinite;
+        }
+
+        /* --- CONTACT GRID --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .contact-item:hover {
+            background: #f0f9ff;
+            color: var(--accent-primary);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            border-radius: 50%;
+            color: var(--accent-primary);
+        }
+
+        /* --- SECTIONS COMMON --- */
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 30px;
+            background: var(--accent-primary);
+            border-radius: 4px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+            margin-left: 20px;
+        }
+
+        /* --- SUMMARY --- */
+        .summary-box {
+            background: #f8fafc;
+            padding: 30px;
+            border-left: 4px solid var(--accent-primary);
+            border-radius: 0 10px 10px 0;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* --- TIMELINE (Education) --- */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-secondary);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .timeline-subtitle {
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- SKILLS --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: default;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .skill-tag.adobe {
+            border-color: #ffd700; /* Gold border for Adobe */
+            color: #b45309;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* --- LANGUAGES --- */
+        .lang-item {
+            margin-bottom: 20px;
+        }
+
+        .lang-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            width: 0; /* Animated via JS */
+            border-radius: 4px;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- INTERESTS --- */
+        .interests-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .interest-pill {
+            background: #f8fafc;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .interest-pill:hover {
+            background: white;
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* --- PRINT & FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        .btn-print {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--text-primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 100;
+            font-size: 1.2rem;
+        }
+
+        .btn-print:hover {
+            transform: scale(1.1);
+            background: var(--accent-primary);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .container { padding: 0 15px; }
+            .section { padding: 40px 0; }
+            header { min-height: auto; padding: 100px 0 60px; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        /* --- PRINT STYLES (Critical for International CVs) --- */
+        @media print {
+            body { background: white; color: black; }
+            #vfx-canvas, .btn-print, footer { display: none !important; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .section { 
+                opacity: 1 !important; 
+                transform: none !important; 
+                padding: 20px 0; 
+                page-break-inside: avoid;
+            }
+            header { 
+                background: none; 
+                min-height: auto; 
+                padding: 20px 0; 
+                border-bottom: 2px solid #eee;
+            }
+            .profile-img { width: 100px; height: 100px; }
+            .profile-wrapper::after { display: none; } /* Hide spinner animation */
+            h1 { font-size: 24pt; -webkit-text-fill-color: black; color: black; }
+            .contact-grid { box-shadow: none; border: none; padding: 0; display: block; }
+            .contact-item { display: inline-block; margin-right: 15px; }
+            .summary-box { border-left: 2px solid #000; box-shadow: none; background: white; padding: 0; }
+            a { text-decoration: none; color: black; }
+            .skill-tag { border: 1px solid #ccc; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- VFX Interactive Background -->
+    <canvas id="vfx-canvas"></canvas>
+
+    <!-- Print Button -->
+    <button class="btn-print" onclick="window.print()" title="Print CV / Save as PDF">🖨️</button>
+
+    <main class="container">
+        
+        <!-- HEADER -->
+        <header>
+            <div class="header-content">
+                <div class="profile-wrapper">
+                    <!-- Using a placeholder if your local image fails, but keeping your path -->
+                    <img src="./syedain.jpg" alt="Syedain Iqbal Shigri" class="profile-img" onerror="this.src='https://picsum.photos/seed/syedain/300/300.jpg'">
+                </div>
+                <h1>Syedain Iqbal Shigri</h1>
+                <p class="tagline"><span id="typewriter"></span><span class="cursor"></span></p>
+                
+                <div class="contact-grid">
+                    <a href="mailto:sishigree@gmail.com" class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <span>sishigree@gmail.com</span>
+                    </a>
+                    <a href="tel:+923555011957" class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>+92 355 501195</span>
+                    </a>
+                    <a href="http://www.syedainportfolio.com" target="_blank" class="contact-item">
+                        <span class="contact-icon">🌐</span>
+                        <span>www.syedainportfolio.com</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/syedain" target="_blank" class="contact-item">
+                        <span class="contact-icon">🔗</span>
+                        <span>LinkedIn Profile</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- PROFESSIONAL SUMMARY -->
+        <section class="section" id="summary">
+            <div class="summary-box">
+                <h2 class="section-title">Professional Summary</h2>
+                <p>Highly driven and creative individual with a background in biology and a growing proficiency in digital tools including Adobe After Effects and Photoshop. Fluent in Urdu and English, with working knowledge of Spanish. Currently pursuing a professional path in the field of visual effects to merge myself with immersive digital art. Dedicated to continuous learning, detail-oriented creativity, and visual innovation.</p>
+            </div>
+        </section>
+
+        <!-- EDUCATION (Timeline Style) -->
+        <section class="section" id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2024 - Passing Year</span>
+                    <h3 class="timeline-title">Intermediate (Pre-Medical)</h3>
+                    <span class="timeline-subtitle">Public School & College Skardu</span>
+                    <p>Studied biology, chemistry, and physics. Developed analytical skills, discipline, and foundational science knowledge.</p>
+                </div>
+                <!-- Placeholder for future degrees -->
+            </div>
+        </section>
+
+        <!-- SKILLS (Interactive Chips) -->
+        <section class="section" id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-tag adobe">🎨 Adobe Photoshop</div>
+                <div class="skill-tag adobe">🎬 Adobe After Effects</div>
+                <div class="skill-tag adobe">✂️ Adobe Premiere Pro</div>
+                <div class="skill-tag">📊 Microsoft Excel</div>
+                <div class="skill-tag">📝 Microsoft Word</div>
+                <div class="skill-tag">📽️ PowerPoint Presentation</div>
+                <div class="skill-tag">💬 Multilingual Communication</div>
+                <div class="skill-tag">✏️ Basic Graphic Design</div>
+            </div>
+        </section>
+
+        <!-- LANGUAGES (Animated Bars) -->
+        <section class="section" id="languages">
+            <h2 class="section-title">Languages</h2>
+            
+            <div class="lang-item">
+                <div class="lang-header">
+                    <span>Urdu (Native)</span>
+                    <span>100%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="100%"></div>
+                </div>
+            </div>
+
+            <div class="lang-item">
+                <div class="lang-header">
+                    <span>Balti (Mother Tongue)</span>
+                    <span>100%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="100%"></div>
+                </div>
+            </div>
+
+            <div class="lang-item">
+                <div class="lang-header">
+                    <span>English (Intermediate)</span>
+                    <span>70%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="70%"></div>
+                </div>
+            </div>
+
+            <div class="lang-item">
+                <div class="lang-header">
+                    <span>Spanish (Basic)</span>
+                    <span>30%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" data-width="30%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERESTS -->
+        <section class="section" id="interests">
+            <h2 class="section-title">Interests & Hobbies</h2>
+            <div class="interests-grid">
+                <span class="interest-pill">🎞️ Visual Effects Creation</span>
+                <span class="interest-pill">🏋️‍♀️ Gym Workout</span>
+                <span class="interest-pill">🌍 Exploring Cultures</span>
+                <span class="interest-pill">🧠 Learning New Languages</span>
+                <span class="interest-pill">🎙️ Public Speaking</span>
+                <span class="interest-pill">📚 Personal Development</span>
+            </div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section class="section" id="references">
+            <h2 class="section-title">References</h2>
+            <p style="color: var(--text-secondary); font-style: italic;">Available upon request.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Syedain Iqbal Shigri. Built with passion & code.</p>
+    </footer>
+
+    <script>
+        // --- 1. VFX CANVAS ANIMATION (The "Best Ever" background) ---
+        const canvas = document.getElementById('vfx-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        
+        // Configuration
+        const particleCount = 60; // Not too crowded
+        const connectionDistance = 150;
+        const mouseDistance = 200;
+
+        // Resize handling
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Mouse tracking
+        const mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (e) => {
+            // Adjust for scroll position if needed, but canvas is fixed/abs
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1.5; // Velocity X
+                this.vy = (Math.random() - 0.5) * 1.5; // Velocity Y
+                this.size = Math.random() * 2 + 1;
+                this.color = '#cbd5e1'; // Light grey-ish blue
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                // Mouse Interaction (Repel)
+                if (mouse.x != null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx*dx + dy*dy);
+                    if (distance < mouseDistance) {
+                        const forceDirectionX = dx / distance;
+                        const forceDirectionY = dy / distance;
+                        const force = (mouseDistance - distance) / mouseDistance;
+                        const directionX = forceDirectionX * force * 3;
+                        const directionY = forceDirectionY * force * 3;
+                        this.x -= directionX;
+                        this.y -= directionY;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        // Init Particles
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        // Animation Loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // Draw Connections
+                for (let j = i; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let distance = Math.sqrt(dx*dx + dy*dy);
+
+                    if (distance < connectionDistance) {
+                        ctx.beginPath();
+                        let opacity = 1 - (distance / connectionDistance);
+                        ctx.strokeStyle = 'rgba(148, 163, 184, ' + opacity * 0.4 + ')'; // Slate color
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- 2. TYPEWRITER EFFECT FOR TAGLINE ---
+        const textToType = "Multilingual | Visual Effects Enthusiast | Documents Controller | Graphic Designer";
+        const typeWriterElement = document.getElementById('typewriter');
+        let typeIndex = 0;
+
+        function typeWriter() {
+            if (typeIndex < textToType.length) {
+                typeWriterElement.innerHTML += textToType.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 50); // Typing speed
+            }
+        }
+        // Start typing after a short delay
+        setTimeout(typeWriter, 1000);
+
+        // --- 3. SCROLL ANIMATIONS (Intersection Observer) ---
+        const observerOptions = {
+            threshold: 0.15, // Trigger when 15% visible
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Specific animation for progress bars if inside the section
+                    const bars = entry.target.querySelectorAll('.progress-fill');
+                    bars.forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
